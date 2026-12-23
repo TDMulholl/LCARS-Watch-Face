@@ -11,7 +11,8 @@
       <ColorOption id="nemesis" displayName="@string/theme_nemesis" colors="#6699FF #99AADD #4D88E6 #CCDDFF #FF9966"/>
       <ColorOption id="red_alert" displayName="@string/theme_red_alert" colors="#FF3322 #DD6655 #CC3333 #FFBBAA #FF7755"/>
       <ColorOption id="vaporwave" displayName="@string/theme_vaporwave" colors="#FF5FB0 #A56BFF #2FD9FF #FFCDEE #FF9E7A"/>
-      <ColorOption id="outrun" displayName="@string/theme_outrun" colors="#FF2975 #9A3CFF #F222FF #FFD319 #FF901F"/>
+      <ColorOption id="outrun_sunset" displayName="@string/theme_outrun_sunset" colors="#FF2975 #9A3CFF #F222FF #FFD319 #FF901F"/>
+      <ColorOption id="outrun_grid" displayName="@string/theme_outrun_grid" colors="#FF2975 #9A3CFF #3D74FF #3DF5FF #FFB01F"/>
     </ColorConfiguration>
   </UserConfigurations>
   <Scene backgroundColor="#FF000000">

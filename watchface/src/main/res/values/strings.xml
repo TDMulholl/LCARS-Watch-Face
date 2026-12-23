@@ -6,6 +6,7 @@
     <string name="theme_nemesis">Nemesis Blue</string>
     <string name="theme_red_alert">Red Alert</string>
     <string name="theme_vaporwave">Vaporwave</string>
-    <string name="theme_outrun">Outrun</string>
+    <string name="theme_outrun_sunset">Outrun Sunset Strip</string>
+    <string name="theme_outrun_grid">Outrun Neon Grid</string>
     <string name="slot_active">Active time</string>
 </resources>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Added two outrun themes: Outrun Sunset Strip and Outrun Neon Grid.
+
 ## 1.4.0
 
 - Added the Vaporwave theme.
