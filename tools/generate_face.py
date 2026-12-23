@@ -169,7 +169,8 @@ def ambient():
 themes=[("tng","99CCFF",["#FF9900","#CC99CC","#9999FF","#FFCC99","#CC6666"]),
 ("nemesis","",["#6699FF","#99AADD","#4D88E6","#CCDDFF","#FF9966"]),
 ("red_alert","",["#FF3322","#DD6655","#CC3333","#FFBBAA","#FF7755"]),
-("vaporwave","",["#FF5FB0","#A56BFF","#2FD9FF","#FFCDEE","#FF9E7A"])]
+("vaporwave","",["#FF5FB0","#A56BFF","#2FD9FF","#FFCDEE","#FF9E7A"]),
+("outrun","",["#FF2975","#9A3CFF","#F222FF","#FFD319","#FF901F"])]
 o.append('''<?xml version="1.0" encoding="utf-8"?>
 <!-- LCARS watch face, Watch Face Format version 1 (Wear OS 4 and later).
      Coordinates are on a 450 x 450 canvas, the Galaxy Watch 5 Pro's own resolution.
