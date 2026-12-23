@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LCARS watch face, Watch Face Format version 1 (Wear OS 4 and later).
+     Coordinates are on a 450 x 450 canvas, the Galaxy Watch 5 Pro's own resolution.
+     Theme colours: 0 orange, 1 lilac, 2 periwinkle, 3 tan, 4 rust. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="themeColor" displayName="@string/theme_label" defaultValue="tng">
+      <ColorOption id="tng" displayName="@string/theme_tng" colors="#FF9900 #CC99CC #9999FF #FFCC99 #CC6666"/>
+      <ColorOption id="nemesis" displayName="@string/theme_nemesis" colors="#6699FF #99AADD #4D88E6 #CCDDFF #FF9966"/>
+      <ColorOption id="red_alert" displayName="@string/theme_red_alert" colors="#FF3322 #DD6655 #CC3333 #FFBBAA #FF7755"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#FF000000">
+    <Group name="interactive" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+
+      <!-- Upper frame: column sweeping into a horizontal bar -->
+      <PartDraw name="frame_upper" x="0" y="0" width="450" height="450">
+        <RoundRectangle x="0" y="40" width="200" height="112" cornerRadiusX="46" cornerRadiusY="46"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
+        <Rectangle x="0" y="40" width="92" height="60"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="150" y="130" width="66" height="22"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <RoundRectangle x="92" y="20" width="220" height="112" cornerRadiusX="24" cornerRadiusY="24"><Fill color="#000000"/></RoundRectangle>
+        <Rectangle x="92" y="20" width="220" height="40"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="200" y="20" width="112" height="112"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="0" y="0" width="92" height="79"><Fill color="[CONFIGURATION.themeColor.3]"/></Rectangle>
+        <Rectangle x="0" y="79" width="92" height="5"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="221" y="130" width="60" height="22"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+        <Rectangle x="286" y="130" width="22" height="22"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="313" y="130" width="137" height="22"><Fill color="[CONFIGURATION.themeColor.2]"/></Rectangle>
+      </PartDraw>
+
+      <!-- Lower frame: horizontal bar sweeping down into the column -->
+      <PartDraw name="frame_lower" x="0" y="0" width="450" height="450">
+        <RoundRectangle x="0" y="158" width="200" height="140" cornerRadiusX="46" cornerRadiusY="46"><Fill color="[CONFIGURATION.themeColor.0]"/></RoundRectangle>
+        <Rectangle x="0" y="222" width="92" height="76"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+        <Rectangle x="150" y="158" width="66" height="22"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+        <RoundRectangle x="92" y="180" width="220" height="140" cornerRadiusX="24" cornerRadiusY="24"><Fill color="#000000"/></RoundRectangle>
+        <Rectangle x="92" y="240" width="220" height="80"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="200" y="180" width="112" height="140"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="221" y="158" width="60" height="22"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="286" y="158" width="97" height="22"><Fill color="[CONFIGURATION.themeColor.3]"/></Rectangle>
+        <Rectangle x="388" y="158" width="62" height="22"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="0" y="238" width="92" height="5"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="0" y="243" width="92" height="50"><Fill color="[CONFIGURATION.themeColor.2]"/></Rectangle>
+        <Rectangle x="0" y="293" width="92" height="5"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="0" y="298" width="92" height="50"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="0" y="348" width="92" height="5"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="0" y="353" width="92" height="97"><Fill color="[CONFIGURATION.themeColor.3]"/></Rectangle>
+      </PartDraw>
+
+      <!-- Footer bar -->
+      <PartDraw name="footer" x="0" y="0" width="450" height="450">
+        <Rectangle x="97" y="407" width="90" height="43"><Fill color="[CONFIGURATION.themeColor.3]"/></Rectangle>
+        <Rectangle x="192" y="407" width="24" height="43"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="221" y="407" width="229" height="43"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+      </PartDraw>
+      <PartText x="225" y="404" width="90" height="24">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">NCC-1701-D</Font></Text>
+      </PartText>
+
+      <!-- Column labels -->
+      <PartText x="16" y="54" width="71" height="24">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">47</Font></Text>
+      </PartText>
+      <PartText x="16" y="104" width="71" height="24">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">02-1701</Font></Text>
+      </PartText>
+      <PartText x="16" y="214" width="71" height="24">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">LCARS</Font></Text>
+      </PartText>
+      <PartText x="16" y="268" width="71" height="24">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">ALARM</Font></Text>
+      </PartText>
+      <PartText x="16" y="323" width="71" height="24">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">SETUP</Font></Text>
+      </PartText>
+      <PartText x="16" y="355" width="71" height="24">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">DATA</Font></Text>
+      </PartText>
+
+      <!-- Stardate, on the TNG scale of 1000 units a year -->
+      <PartText x="104" y="30" width="80" height="18">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="13" color="[CONFIGURATION.themeColor.2]">STARDATE</Font></Text>
+      </PartText>
+      <PartText x="104" y="44" width="140" height="40">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="29" color="[CONFIGURATION.themeColor.0]"><Template>%s<Parameter expression="numberFormat(&quot;00000.0&quot;, [YEAR_S] * 1000 + ([DAY_OF_YEAR] - 1 + [SECONDS_IN_DAY] / 86400) * 1000 / 366)"/></Template></Font></Text>
+      </PartText>
+
+      <!-- Date -->
+      <PartText x="104" y="84" width="150" height="36">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="25" color="[CONFIGURATION.themeColor.1]"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
+      </PartText>
+
+      <!-- Data cascade: numbers derived from the clock, one row lit each second -->
+      <PartText x="258" y="52" width="24" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.2]"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 137 + [HOUR_0_23] * 211 + [DAY_OF_YEAR] * 13) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="52" width="34" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.2]"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 154 + [HOUR_0_23] * 218 + [DAY_OF_YEAR] * 14) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="52" width="46" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.2]"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 171 + [HOUR_0_23] * 225 + [DAY_OF_YEAR] * 15) % 9973)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="258" y="52" width="24" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 0) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 137 + [HOUR_0_23] * 211 + [DAY_OF_YEAR] * 13) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="52" width="34" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 0) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 154 + [HOUR_0_23] * 218 + [DAY_OF_YEAR] * 14) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="52" width="46" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 0) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 171 + [HOUR_0_23] * 225 + [DAY_OF_YEAR] * 15) % 9973)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="258" y="70" width="24" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 198 + [HOUR_0_23] * 240 + [DAY_OF_YEAR] * 18) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="70" width="34" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 215 + [HOUR_0_23] * 247 + [DAY_OF_YEAR] * 19) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="70" width="46" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 232 + [HOUR_0_23] * 254 + [DAY_OF_YEAR] * 20) % 9973)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="258" y="70" width="24" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 1) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 198 + [HOUR_0_23] * 240 + [DAY_OF_YEAR] * 18) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="70" width="34" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 1) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 215 + [HOUR_0_23] * 247 + [DAY_OF_YEAR] * 19) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="70" width="46" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 1) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 232 + [HOUR_0_23] * 254 + [DAY_OF_YEAR] * 20) % 9973)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="258" y="88" width="24" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.2]"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 259 + [HOUR_0_23] * 269 + [DAY_OF_YEAR] * 23) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="88" width="34" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.2]"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 276 + [HOUR_0_23] * 276 + [DAY_OF_YEAR] * 24) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="88" width="46" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.2]"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 293 + [HOUR_0_23] * 283 + [DAY_OF_YEAR] * 25) % 9973)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="258" y="88" width="24" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 2) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 259 + [HOUR_0_23] * 269 + [DAY_OF_YEAR] * 23) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="88" width="34" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 2) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 276 + [HOUR_0_23] * 276 + [DAY_OF_YEAR] * 24) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="88" width="46" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 2) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 293 + [HOUR_0_23] * 283 + [DAY_OF_YEAR] * 25) % 9973)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="258" y="106" width="24" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 320 + [HOUR_0_23] * 298 + [DAY_OF_YEAR] * 28) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="106" width="34" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 337 + [HOUR_0_23] * 305 + [DAY_OF_YEAR] * 29) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="106" width="46" height="18">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 354 + [HOUR_0_23] * 312 + [DAY_OF_YEAR] * 30) % 9973)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="258" y="106" width="24" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 3) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;00&quot;, ([MINUTE] * 320 + [HOUR_0_23] * 298 + [DAY_OF_YEAR] * 28) % 97)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="288" y="106" width="34" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 3) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;000&quot;, ([MINUTE] * 337 + [HOUR_0_23] * 305 + [DAY_OF_YEAR] * 29) % 983)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="328" y="106" width="46" height="18" alpha="0">
+        <Transform target="alpha" value="([SECOND] % 4 == 3) ? 255 : 0"/>
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="14" color="#FFFFFF"><Template>%s<Parameter expression="numberFormat(&quot;0000&quot;, ([MINUTE] * 354 + [HOUR_0_23] * 312 + [DAY_OF_YEAR] * 30) % 9973)"/></Template></Font></Text>
+      </PartText>
+
+      <!-- Time -->
+      <DigitalClock x="104" y="176" width="266" height="124">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124"><Font family="antonio_bold" size="114" color="[CONFIGURATION.themeColor.3]"/></TimeText>
+      </DigitalClock>
+
+      <!-- Seconds -->
+      <PartDraw name="seconds_block" x="374" y="194" width="62" height="40">
+        <RoundRectangle x="0" y="0" width="62" height="40" cornerRadiusX="10" cornerRadiusY="10"><Fill color="[CONFIGURATION.themeColor.4]"/></RoundRectangle>
+      </PartDraw>
+      <PartText x="374" y="190" width="62" height="48">
+        <Text align="CENTER" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="31" color="#000000"><Template>%s<Parameter expression="[SECOND_Z]"/></Template></Font></Text>
+      </PartText>
+      <PartDraw name="seconds_track" x="374" y="239" width="62" height="8">
+        <Rectangle x="0" y="0" width="62" height="8"><Fill color="#332222"/></Rectangle>
+        <Rectangle x="0" y="0" width="62" height="8"><Fill color="[CONFIGURATION.themeColor.4]"/><Transform target="width" value="62 * ([SECOND] + 1) / 60"/></Rectangle>
+      </PartDraw>
+      <PartText x="374" y="248" width="62" height="26">
+        <Text align="CENTER" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="17" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="[IS_24_HOUR_MODE] ? &quot;24H&quot; : ([AMPM_STATE] == 0 ? &quot;AM&quot; : &quot;PM&quot;)"/></Template></Font></Text>
+      </PartText>
+
+      <!-- Power -->
+      <PartDraw name="pill_power" x="104" y="303" width="64" height="26">
+        <RoundRectangle x="0" y="0" width="64" height="26" cornerRadiusX="13.0" cornerRadiusY="13.0"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
+        <Rectangle x="32.0" y="0" width="32.0" height="26"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+      </PartDraw>
+      <PartText x="112" y="303" width="51" height="26">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">POWER</Font></Text>
+      </PartText>
+      <PartDraw name="power_track" x="173" y="303" width="187" height="26">
+        <Rectangle x="0" y="0" width="187" height="26"><Fill color="#2A2430"/></Rectangle>
+      </PartDraw>
+      <Condition>
+        <Expressions><Expression name="low"><![CDATA[[BATTERY_PERCENT] <= 20]]></Expression></Expressions>
+        <Compare expression="low">
+          <PartDraw name="power_level" x="173" y="303" width="187" height="26">
+            <Rectangle x="0" y="0" width="187" height="26"><Fill color="#FF3322"/><Transform target="width" value="187 * [BATTERY_PERCENT] / 100"/></Rectangle>
+          </PartDraw>
+        </Compare>
+        <Default>
+          <PartDraw name="power_level" x="173" y="303" width="187" height="26">
+            <Rectangle x="0" y="0" width="187" height="26"><Fill color="[CONFIGURATION.themeColor.2]"/><Transform target="width" value="187 * [BATTERY_PERCENT] / 100"/></Rectangle>
+          </PartDraw>
+        </Default>
+      </Condition>
+      <PartDraw name="power_gaps" x="173" y="303" width="187" height="26">
+        <Rectangle x="16" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="35" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="54" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="73" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="92" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="111" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="130" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="149" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="168" y="0" width="3" height="26"><Fill color="#000000"/></Rectangle>
+      </PartDraw>
+      <PartText x="364" y="299" width="58" height="34">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Template>%s%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+      </PartText>
+
+      <!-- Steps and heart rate -->
+      <PartDraw name="pill_steps" x="104" y="336" width="64" height="26">
+        <RoundRectangle x="0" y="0" width="64" height="26" cornerRadiusX="13.0" cornerRadiusY="13.0"><Fill color="[CONFIGURATION.themeColor.0]"/></RoundRectangle>
+        <Rectangle x="32.0" y="0" width="32.0" height="26"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+      </PartDraw>
+      <PartText x="112" y="336" width="51" height="26">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">STEPS</Font></Text>
+      </PartText>
+      <PartText x="175" y="331" width="82" height="36">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="24" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="[STEP_COUNT]"/></Template></Font></Text>
+      </PartText>
+      <PartDraw name="pill_pulse" x="258" y="336" width="64" height="26">
+        <RoundRectangle x="0" y="0" width="64" height="26" cornerRadiusX="13.0" cornerRadiusY="13.0"><Fill color="[CONFIGURATION.themeColor.4]"/></RoundRectangle>
+        <Rectangle x="32.0" y="0" width="32.0" height="26"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+      </PartDraw>
+      <PartText x="266" y="336" width="51" height="26">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">PULSE</Font></Text>
+      </PartText>
+      <PartText x="329" y="331" width="64" height="36">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="24" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="round([HEART_RATE]) > 0 ? round([HEART_RATE]) : &quot;--&quot;"/></Template></Font></Text>
+      </PartText>
+
+      <!-- Tap targets (invisible) -->
+      <PartDraw name="tap_alarm" x="0" y="243" width="92" height="50"><Launch target="ALARM"/><Rectangle x="0" y="0" width="92" height="50"><Fill color="#00000000"/></Rectangle></PartDraw>
+      <PartDraw name="tap_settings" x="0" y="298" width="92" height="50"><Launch target="SETTINGS"/><Rectangle x="0" y="0" width="92" height="50"><Fill color="#00000000"/></Rectangle></PartDraw>
+      <PartDraw name="tap_calendar" x="104" y="30" width="150" height="90"><Launch target="CALENDAR"/><Rectangle x="0" y="0" width="150" height="90"><Fill color="#00000000"/></Rectangle></PartDraw>
+      <PartDraw name="tap_battery" x="104" y="301" width="318" height="30"><Launch target="BATTERY_STATUS"/><Rectangle x="0" y="0" width="318" height="30"><Fill color="#00000000"/></Rectangle></PartDraw>
+      <PartDraw name="tap_heart" x="258" y="334" width="136" height="32"><Launch target="HEALTH_HEART_RATE"/><Rectangle x="0" y="0" width="136" height="32"><Fill color="#00000000"/></Rectangle></PartDraw>
+    </Group>
+
+    <!-- Active time: no built-in source exists, so this row takes a data source picked on the watch -->
+    <ComplicationSlot slotId="0" name="slot_active" displayName="@string/slot_active" x="104" y="369" width="146" height="30" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <BoundingRoundBox x="0" y="0" width="146" height="30" cornerRadius="13"/>
+      <Complication type="SHORT_TEXT">
+        <PartDraw name="pill_active" x="0" y="2" width="64" height="26">
+          <RoundRectangle x="0" y="0" width="64" height="26" cornerRadiusX="13.0" cornerRadiusY="13.0"><Fill color="[CONFIGURATION.themeColor.2]"/></RoundRectangle>
+          <Rectangle x="32.0" y="0" width="32.0" height="26"><Fill color="[CONFIGURATION.themeColor.2]"/></Rectangle>
+        </PartDraw>
+        <PartText x="8" y="2" width="51" height="26">
+          <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">ACTIVE</Font></Text>
+        </PartText>
+        <PartText x="71" y="0" width="75" height="30">
+          <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw name="pill_active" x="0" y="2" width="64" height="26">
+          <RoundRectangle x="0" y="0" width="64" height="26" cornerRadiusX="13.0" cornerRadiusY="13.0"><Fill color="[CONFIGURATION.themeColor.2]"/></RoundRectangle>
+          <Rectangle x="32.0" y="0" width="32.0" height="26"><Fill color="[CONFIGURATION.themeColor.2]"/></Rectangle>
+        </PartDraw>
+        <PartText x="8" y="2" width="51" height="26">
+          <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">ACTIVE</Font></Text>
+        </PartText>
+        <Condition>
+          <Expressions><Expression name="has_text"><![CDATA[[COMPLICATION.TEXT] != null]]></Expression></Expressions>
+          <Compare expression="has_text">
+            <PartText x="71" y="0" width="75" height="30">
+              <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+            </PartText>
+          </Compare>
+          <Default>
+            <PartText x="71" y="0" width="75" height="30">
+              <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="round([COMPLICATION.RANGED_VALUE_VALUE])"/></Template></Upper></Font></Text>
+            </PartText>
+          </Default>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw name="pill_active" x="0" y="2" width="64" height="26">
+          <RoundRectangle x="0" y="0" width="64" height="26" cornerRadiusX="13.0" cornerRadiusY="13.0"><Fill color="[CONFIGURATION.themeColor.2]"/></RoundRectangle>
+          <Rectangle x="32.0" y="0" width="32.0" height="26"><Fill color="[CONFIGURATION.themeColor.2]"/></Rectangle>
+        </PartDraw>
+        <PartText x="8" y="2" width="51" height="26">
+          <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">ACTIVE</Font></Text>
+        </PartText>
+        <PartText x="71" y="0" width="75" height="30">
+          <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="18" color="[CONFIGURATION.themeColor.3]">SET</Font></Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- Spare slot, also picked on the watch -->
+    <ComplicationSlot slotId="1" name="slot_spare" displayName="@string/slot_spare" x="258" y="369" width="92" height="30" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <DefaultProviderPolicy defaultSystemProvider="UNREAD_NOTIFICATION_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <BoundingRoundBox x="0" y="0" width="92" height="30" cornerRadius="13"/>
+      <Complication type="SHORT_TEXT">
+        <PartDraw name="slot_cap" x="0" y="2" width="26" height="26">
+          <RoundRectangle x="0" y="0" width="26" height="26" cornerRadiusX="13" cornerRadiusY="13"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
+          <Rectangle x="13" y="0" width="13" height="26"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        </PartDraw>
+        <PartText x="33" y="0" width="59" height="30">
+          <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw name="slot_cap" x="0" y="2" width="26" height="26">
+          <RoundRectangle x="0" y="0" width="26" height="26" cornerRadiusX="13" cornerRadiusY="13"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
+          <Rectangle x="13" y="0" width="13" height="26"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        </PartDraw>
+        <Condition>
+          <Expressions><Expression name="has_text"><![CDATA[[COMPLICATION.TEXT] != null]]></Expression></Expressions>
+          <Compare expression="has_text">
+            <PartText x="33" y="0" width="59" height="30">
+              <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+            </PartText>
+          </Compare>
+          <Default>
+            <PartText x="33" y="0" width="59" height="30">
+              <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="round([COMPLICATION.RANGED_VALUE_VALUE])"/></Template></Upper></Font></Text>
+            </PartText>
+          </Default>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw name="slot_cap" x="0" y="2" width="84" height="26">
+          <RoundRectangle x="0" y="0" width="84" height="26" cornerRadiusX="13" cornerRadiusY="13"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- Always-on display: thin, dim outlines to save power and avoid burn-in -->
+    <Group name="ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartDraw name="ambient_frame" x="0" y="0" width="450" height="450">
+        <RoundRectangle x="0" y="40" width="200" height="112" cornerRadiusX="46" cornerRadiusY="46"><Fill color="#4D3D4D"/></RoundRectangle>
+        <RoundRectangle x="3" y="37" width="200" height="112" cornerRadiusX="43" cornerRadiusY="43"><Fill color="#000000"/></RoundRectangle>
+        <Rectangle x="0" y="0" width="92" height="106"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="154" y="40" width="60" height="112"><Fill color="#000000"/></Rectangle>
+        <RoundRectangle x="0" y="158" width="200" height="140" cornerRadiusX="46" cornerRadiusY="46"><Fill color="#5C3A0A"/></RoundRectangle>
+        <RoundRectangle x="3" y="161" width="200" height="140" cornerRadiusX="43" cornerRadiusY="43"><Fill color="#000000"/></RoundRectangle>
+        <Rectangle x="0" y="206" width="92" height="100"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="154" y="150" width="60" height="160"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="154" y="149" width="140" height="3"><Fill color="#4D3D4D"/></Rectangle>
+        <Rectangle x="154" y="158" width="140" height="3"><Fill color="#5C3A0A"/></Rectangle>
+        <Rectangle x="299" y="149" width="151" height="3"><Fill color="#3A3A66"/></Rectangle>
+        <Rectangle x="299" y="158" width="151" height="3"><Fill color="#4D3D4D"/></Rectangle>
+      </PartDraw>
+      <PartText x="104" y="44" width="140" height="40">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="29" color="#A66300"><Template>%s<Parameter expression="numberFormat(&quot;00000.0&quot;, [YEAR_S] * 1000 + ([DAY_OF_YEAR] - 1 + [HOUR_0_23] / 24) * 1000 / 366)"/></Template></Font></Text>
+      </PartText>
+      <PartText x="104" y="84" width="150" height="36">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="25" color="#8A6A8A"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
+      </PartText>
+      <DigitalClock x="104" y="176" width="266" height="124">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124"><Font family="antonio_regular" size="114" color="#D9AD82"/></TimeText>
+      </DigitalClock>
+      <PartText x="104" y="303" width="120" height="34">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="22" color="#6B6BB0"><Template>PWR %s%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+      </PartText>
+    </Group>
+  </Scene>
+</WatchFace>
