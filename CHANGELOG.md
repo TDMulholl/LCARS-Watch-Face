@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Added the Vaporwave theme.
+- The always-on display now follows the chosen theme.
+
 ## 1.3.0
 
 - Removed the panel labels 47, 02-1701, LCARS and DATA, the SETUP shortcut and NCC-1701-D.
