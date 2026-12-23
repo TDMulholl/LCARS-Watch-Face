@@ -81,10 +81,10 @@ def cascade():
                 e=f'numberFormat("{n}", ([MINUTE] * {137+r*61+c*17} + [HOUR_0_23] * {211+r*29+c*7} + [DAY_OF_YEAR] * {13+r*5+c}) % {m})'
                 if hi: text(x,y,ww,18,14,"#FFFFFF","%s",[e],"END",f,f'<Transform target="alpha" value="([SECOND] % 4 == {r}) ? 255 : 0"/>',alpha=0)
                 else: text(x,y,ww,18,14,C((2,3,2,4)[r]),"%s",[e],"END",f)
-def clock(col,font,ambient):
+def clock(col,font,alpha):
     global ind
     w('<DigitalClock x="104" y="176" width="266" height="124">');ind+=1
-    w(f'<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124"><Font family="{font}" size="114" color="{col}"/></TimeText>')
+    w(f'<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124" alpha="{alpha}"><Font family="{font}" size="114" color="{col}"/></TimeText>')
     ind-=1;w('</DigitalClock>')
 def seconds():
     sect("Seconds")
@@ -150,24 +150,26 @@ def notifications():
     w('<PartImage name="bell" x="295" y="373" width="22" height="22"><Image resource="bell"/></PartImage>')
     text(329,369,42,30,22,C(3),"%s",['[UNREAD_NOTIFICATION_COUNT] > 99 ? "99+" : [UNREAD_NOTIFICATION_COUNT]'],font="antonio_bold")
 def interactive():
-    frame();labels();top();cascade();sect("Time");clock(C(3),"antonio_bold",0);seconds();data();notifications()
+    frame();labels();top();cascade();sect("Time");clock(C(3),"antonio_bold",255);seconds();data();notifications()
     sect("Tap targets (invisible)")
     tap("tap_workout",0,243,W,50,WORKOUT);tap("tap_alarm",0,298,W,50,"ALARM")
     tap("tap_calendar",104,30,150,90,"CALENDAR");tap("tap_battery",104,301,318,30,"BATTERY_STATUS");tap("tap_heart",258,334,136,32,"HEALTH_HEART_RATE")
 def ambient():
     def b():
-        rr(0,40,200,112,46,"#4D3D4D");rr(3,37,200,112,43,BK);rect(0,0,W,106,BK);rect(154,40,60,112,BK)
-        rr(0,158,200,140,46,"#5C3A0A");rr(3,161,200,140,43,BK);rect(0,206,W,100,BK);rect(154,150,60,160,BK)
-        rect(154,149,140,3,"#4D3D4D");rect(154,158,140,3,"#5C3A0A")
-        rect(299,149,151,3,"#3A3A66");rect(299,158,151,3,"#4D3D4D")
+        rr(0,40,200,112,46,C(1));rr(3,37,200,112,43,BK);rect(0,0,W,106,BK);rect(154,40,60,112,BK)
+        rr(0,158,200,140,46,C(0));rr(3,161,200,140,43,BK);rect(0,206,W,100,BK);rect(154,150,60,160,BK)
+        rect(154,149,140,3,C(1));rect(154,158,140,3,C(0))
+        rect(299,149,151,3,C(2));rect(299,158,151,3,C(1))
+        rect(0,0,450,450,"#A3000000")  # dims the frame; the text below sets its own alpha
     draw("ambient_frame",b)
-    text(104,44,140,40,29,"#A66300","%s",[STAR.replace("SECONDS_IN_DAY","HOUR_0_23").replace("86400","24")])
-    text(104,84,150,36,25,"#8A6A8A","%s %s %s",["[DAY_OF_WEEK_S]","[DAY_Z]","[MONTH_S]"])
-    clock("#D9AD82","antonio_regular",1)
-    text(104,303,120,34,22,"#6B6BB0","PWR %s%%",["[BATTERY_PERCENT]"])
+    text(104,44,140,40,29,C(0),"%s",[STAR.replace("SECONDS_IN_DAY","HOUR_0_23").replace("86400","24")],alpha=166)
+    text(104,84,150,36,25,C(1),"%s %s %s",["[DAY_OF_WEEK_S]","[DAY_Z]","[MONTH_S]"],alpha=172)
+    clock(C(3),"antonio_regular",217)
+    text(104,303,120,34,22,C(2),"PWR %s%%",["[BATTERY_PERCENT]"],alpha=178)
 themes=[("tng","99CCFF",["#FF9900","#CC99CC","#9999FF","#FFCC99","#CC6666"]),
 ("nemesis","",["#6699FF","#99AADD","#4D88E6","#CCDDFF","#FF9966"]),
-("red_alert","",["#FF3322","#DD6655","#CC3333","#FFBBAA","#FF7755"])]
+("red_alert","",["#FF3322","#DD6655","#CC3333","#FFBBAA","#FF7755"]),
+("vaporwave","",["#FF5FB0","#A56BFF","#2FD9FF","#FFCDEE","#FF9E7A"])]
 o.append('''<?xml version="1.0" encoding="utf-8"?>
 <!-- LCARS watch face, Watch Face Format version 1 (Wear OS 4 and later).
      Coordinates are on a 450 x 450 canvas, the Galaxy Watch 5 Pro's own resolution.

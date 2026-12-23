@@ -29,7 +29,7 @@ p{margin:0;color:#a9a4b4;font-size:16px;line-height:1.45}
 const doc=new DOMParser().parseFromString(atob('@@XML@@').replace(/[\s\S]/g,c=>c),'text/xml');
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),NS='http://www.w3.org/2000/svg';
 const opts=[...doc.querySelectorAll('UserConfigurations ColorOption')];
-const names={tng:'TNG Classic',nemesis:'Nemesis Blue',red_alert:'Red Alert'};
+const names={tng:'TNG Classic',nemesis:'Nemesis Blue',red_alert:'Red Alert',vaporwave:'Vaporwave'};
 opts.forEach(o=>$('theme').add(new Option(names[o.id]||o.id,o.id)));
 if(q.get('theme'))$('theme').value=q.get('theme');if(q.has('aod'))$('aod').checked=true;if(q.has('h24'))$('h24').checked=true;if(q.has('batt'))$('batt').value=q.get('batt');
 if(q.has('bare')){document.body.style.cssText='padding:0;display:block;background:#000';document.querySelector('form').style.display='none';$('case').style.cssText='width:450px;box-shadow:none'}

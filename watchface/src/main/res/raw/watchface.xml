@@ -10,6 +10,7 @@
       <ColorOption id="tng" displayName="@string/theme_tng" colors="#FF9900 #CC99CC #9999FF #FFCC99 #CC6666"/>
       <ColorOption id="nemesis" displayName="@string/theme_nemesis" colors="#6699FF #99AADD #4D88E6 #CCDDFF #FF9966"/>
       <ColorOption id="red_alert" displayName="@string/theme_red_alert" colors="#FF3322 #DD6655 #CC3333 #FFBBAA #FF7755"/>
+      <ColorOption id="vaporwave" displayName="@string/theme_vaporwave" colors="#FF5FB0 #A56BFF #2FD9FF #FFCDEE #FF9E7A"/>
     </ColorConfiguration>
   </UserConfigurations>
   <Scene backgroundColor="#FF000000">
@@ -167,7 +168,7 @@
 
       <!-- Time -->
       <DigitalClock x="104" y="176" width="266" height="124">
-        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124"><Font family="antonio_bold" size="114" color="[CONFIGURATION.themeColor.3]"/></TimeText>
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124" alpha="255"><Font family="antonio_bold" size="114" color="[CONFIGURATION.themeColor.3]"/></TimeText>
       </DigitalClock>
 
       <!-- Seconds -->
@@ -321,30 +322,31 @@
     <Group name="ambient" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255"/>
       <PartDraw name="ambient_frame" x="0" y="0" width="450" height="450">
-        <RoundRectangle x="0" y="40" width="200" height="112" cornerRadiusX="46" cornerRadiusY="46"><Fill color="#4D3D4D"/></RoundRectangle>
+        <RoundRectangle x="0" y="40" width="200" height="112" cornerRadiusX="46" cornerRadiusY="46"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
         <RoundRectangle x="3" y="37" width="200" height="112" cornerRadiusX="43" cornerRadiusY="43"><Fill color="#000000"/></RoundRectangle>
         <Rectangle x="0" y="0" width="92" height="106"><Fill color="#000000"/></Rectangle>
         <Rectangle x="154" y="40" width="60" height="112"><Fill color="#000000"/></Rectangle>
-        <RoundRectangle x="0" y="158" width="200" height="140" cornerRadiusX="46" cornerRadiusY="46"><Fill color="#5C3A0A"/></RoundRectangle>
+        <RoundRectangle x="0" y="158" width="200" height="140" cornerRadiusX="46" cornerRadiusY="46"><Fill color="[CONFIGURATION.themeColor.0]"/></RoundRectangle>
         <RoundRectangle x="3" y="161" width="200" height="140" cornerRadiusX="43" cornerRadiusY="43"><Fill color="#000000"/></RoundRectangle>
         <Rectangle x="0" y="206" width="92" height="100"><Fill color="#000000"/></Rectangle>
         <Rectangle x="154" y="150" width="60" height="160"><Fill color="#000000"/></Rectangle>
-        <Rectangle x="154" y="149" width="140" height="3"><Fill color="#4D3D4D"/></Rectangle>
-        <Rectangle x="154" y="158" width="140" height="3"><Fill color="#5C3A0A"/></Rectangle>
-        <Rectangle x="299" y="149" width="151" height="3"><Fill color="#3A3A66"/></Rectangle>
-        <Rectangle x="299" y="158" width="151" height="3"><Fill color="#4D3D4D"/></Rectangle>
+        <Rectangle x="154" y="149" width="140" height="3"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="154" y="158" width="140" height="3"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+        <Rectangle x="299" y="149" width="151" height="3"><Fill color="[CONFIGURATION.themeColor.2]"/></Rectangle>
+        <Rectangle x="299" y="158" width="151" height="3"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="0" y="0" width="450" height="450"><Fill color="#A3000000"/></Rectangle>
       </PartDraw>
-      <PartText x="104" y="44" width="140" height="40">
-        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="29" color="#A66300"><Template>%s<Parameter expression="numberFormat(&quot;00000.0&quot;, [YEAR_S] * 1000 + ([DAY_OF_YEAR] - 1 + [HOUR_0_23] / 24) * 1000 / 366)"/></Template></Font></Text>
+      <PartText x="104" y="44" width="140" height="40" alpha="166">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="29" color="[CONFIGURATION.themeColor.0]"><Template>%s<Parameter expression="numberFormat(&quot;00000.0&quot;, [YEAR_S] * 1000 + ([DAY_OF_YEAR] - 1 + [HOUR_0_23] / 24) * 1000 / 366)"/></Template></Font></Text>
       </PartText>
-      <PartText x="104" y="84" width="150" height="36">
-        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="25" color="#8A6A8A"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
+      <PartText x="104" y="84" width="150" height="36" alpha="172">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="25" color="[CONFIGURATION.themeColor.1]"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
       </PartText>
       <DigitalClock x="104" y="176" width="266" height="124">
-        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124"><Font family="antonio_regular" size="114" color="#D9AD82"/></TimeText>
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="START" x="0" y="0" width="266" height="124" alpha="217"><Font family="antonio_regular" size="114" color="[CONFIGURATION.themeColor.3]"/></TimeText>
       </DigitalClock>
-      <PartText x="104" y="303" width="120" height="34">
-        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="22" color="#6B6BB0"><Template>PWR %s%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+      <PartText x="104" y="303" width="120" height="34" alpha="178">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_regular" size="22" color="[CONFIGURATION.themeColor.2]"><Template>PWR %s%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
       </PartText>
     </Group>
   </Scene>

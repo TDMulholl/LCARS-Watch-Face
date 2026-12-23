@@ -5,5 +5,6 @@
     <string name="theme_tng">TNG Classic</string>
     <string name="theme_nemesis">Nemesis Blue</string>
     <string name="theme_red_alert">Red Alert</string>
+    <string name="theme_vaporwave">Vaporwave</string>
     <string name="slot_active">Active time</string>
 </resources>
