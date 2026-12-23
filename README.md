@@ -2,9 +2,10 @@
 
 A TNG-style watch face for the Galaxy Watch 5 Pro, built with Google's Watch Face Format, version 1 (Wear OS 4 and later). Personal use only.
 
-It shows the time, date, stardate, steps, heart rate, battery and active time, with one spare data slot.
+It shows the time, date, stardate, steps, heart rate, battery, active time and unread notifications. The WORKOUT and ALARM panels are shortcuts.
 
-- `watchface/src/main/res/raw/watchface.xml` is the whole design.
+- `tools/generate_face.py` writes `watchface/src/main/res/raw/watchface.xml`, the whole design. Change the script, not the XML.
+- `tools/build_preview.py` writes `preview.html`, which draws the face in a browser.
 - `tools/build-apk.sh` builds the APK without Gradle.
 - `CHANGELOG.md` lists what changed in each version.
 
@@ -22,4 +23,4 @@ The key is not in this repository. The build expects it at `signing/debug.keysto
 
 ## Credits
 
-The font is Antonio, under the SIL Open Font License (`watchface/FONT-LICENSE-OFL.txt`), with its line metrics changed so that text centres in the bars.
+The font is Antonio, under the SIL Open Font License (`watchface/FONT-LICENSE-OFL.txt`), with its line metrics changed so that text centres in the bars. The bell is the notifications icon from Google Material Icons (Apache 2.0).

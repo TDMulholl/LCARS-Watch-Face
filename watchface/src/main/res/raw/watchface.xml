@@ -47,37 +47,23 @@
         <Rectangle x="0" y="293" width="92" height="5"><Fill color="#000000"/></Rectangle>
         <Rectangle x="0" y="298" width="92" height="50"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
         <Rectangle x="0" y="348" width="92" height="5"><Fill color="#000000"/></Rectangle>
-        <Rectangle x="0" y="353" width="92" height="97"><Fill color="[CONFIGURATION.themeColor.3]"/></Rectangle>
       </PartDraw>
 
-      <!-- Footer bar -->
-      <PartDraw name="footer" x="0" y="0" width="450" height="450">
-        <Rectangle x="97" y="407" width="90" height="43"><Fill color="[CONFIGURATION.themeColor.3]"/></Rectangle>
-        <Rectangle x="192" y="407" width="24" height="43"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
-        <Rectangle x="221" y="407" width="229" height="43"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+      <!-- Bottom sweep: the column curving into a bar that lines up with the bars above -->
+      <PartDraw name="frame_bottom" x="0" y="0" width="450" height="450">
+        <Rectangle x="0" y="353" width="216" height="97"><Fill color="[CONFIGURATION.themeColor.3]"/></Rectangle>
+        <RoundRectangle x="92" y="300" width="160" height="107" cornerRadiusX="24" cornerRadiusY="24"><Fill color="#000000"/></RoundRectangle>
+        <Rectangle x="116" y="300" width="110" height="107"><Fill color="#000000"/></Rectangle>
+        <Rectangle x="221" y="407" width="60" height="43"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="286" y="407" width="164" height="43"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
       </PartDraw>
-      <PartText x="225" y="404" width="90" height="24">
-        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">NCC-1701-D</Font></Text>
-      </PartText>
 
       <!-- Column labels -->
-      <PartText x="16" y="54" width="71" height="24">
-        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">47</Font></Text>
+      <PartText x="16" y="268" width="72" height="24">
+        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">WORKOUT</Font></Text>
       </PartText>
-      <PartText x="16" y="104" width="71" height="24">
-        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">02-1701</Font></Text>
-      </PartText>
-      <PartText x="16" y="214" width="71" height="24">
-        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">LCARS</Font></Text>
-      </PartText>
-      <PartText x="16" y="268" width="71" height="24">
+      <PartText x="16" y="323" width="72" height="24">
         <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">ALARM</Font></Text>
-      </PartText>
-      <PartText x="16" y="323" width="71" height="24">
-        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">SETUP</Font></Text>
-      </PartText>
-      <PartText x="16" y="355" width="71" height="24">
-        <Text align="END" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="15" color="#000000">DATA</Font></Text>
       </PartText>
 
       <!-- Stardate, on the TNG scale of 1000 units a year -->
@@ -260,18 +246,28 @@
         <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="24" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="round([HEART_RATE]) > 0 ? round([HEART_RATE]) : &quot;--&quot;"/></Template></Font></Text>
       </PartText>
 
+      <!-- Unread notifications, marked with a bell -->
+      <PartDraw name="pill_notifications" x="258" y="371" width="64" height="26">
+        <RoundRectangle x="0" y="0" width="64" height="26" cornerRadiusX="13" cornerRadiusY="13"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
+        <Rectangle x="32" y="0" width="32" height="26"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+      </PartDraw>
+      <PartImage name="bell" x="295" y="373" width="22" height="22"><Image resource="bell"/></PartImage>
+      <PartText x="329" y="369" width="42" height="30">
+        <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Template>%s<Parameter expression="[UNREAD_NOTIFICATION_COUNT] > 99 ? &quot;99+&quot; : [UNREAD_NOTIFICATION_COUNT]"/></Template></Font></Text>
+      </PartText>
+
       <!-- Tap targets (invisible) -->
-      <PartDraw name="tap_alarm" x="0" y="243" width="92" height="50"><Launch target="ALARM"/><Rectangle x="0" y="0" width="92" height="50"><Fill color="#00000000"/></Rectangle></PartDraw>
-      <PartDraw name="tap_settings" x="0" y="298" width="92" height="50"><Launch target="SETTINGS"/><Rectangle x="0" y="0" width="92" height="50"><Fill color="#00000000"/></Rectangle></PartDraw>
+      <PartDraw name="tap_workout" x="0" y="243" width="92" height="50"><Launch target="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.app.exercise.view.ExerciseListActivity"/><Rectangle x="0" y="0" width="92" height="50"><Fill color="#00000000"/></Rectangle></PartDraw>
+      <PartDraw name="tap_alarm" x="0" y="298" width="92" height="50"><Launch target="ALARM"/><Rectangle x="0" y="0" width="92" height="50"><Fill color="#00000000"/></Rectangle></PartDraw>
       <PartDraw name="tap_calendar" x="104" y="30" width="150" height="90"><Launch target="CALENDAR"/><Rectangle x="0" y="0" width="150" height="90"><Fill color="#00000000"/></Rectangle></PartDraw>
       <PartDraw name="tap_battery" x="104" y="301" width="318" height="30"><Launch target="BATTERY_STATUS"/><Rectangle x="0" y="0" width="318" height="30"><Fill color="#00000000"/></Rectangle></PartDraw>
       <PartDraw name="tap_heart" x="258" y="334" width="136" height="32"><Launch target="HEALTH_HEART_RATE"/><Rectangle x="0" y="0" width="136" height="32"><Fill color="#00000000"/></Rectangle></PartDraw>
     </Group>
 
-    <!-- Active time: no built-in source exists, so this row takes a data source picked on the watch -->
+    <!-- Active time: no built-in source exists, so this row reads Samsung Health's Daily Activity; changeable on the watch -->
     <ComplicationSlot slotId="0" name="slot_active" displayName="@string/slot_active" x="104" y="369" width="146" height="30" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" primaryProvider="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.complications.dailyactivity.DailyActivityComplicationProviderService" primaryProviderType="SHORT_TEXT" secondaryProvider="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.complications.dailyactivity.DailyActivityComplicationProviderService" secondaryProviderType="RANGED_VALUE"/>
       <BoundingRoundBox x="0" y="0" width="146" height="30" cornerRadius="13"/>
       <Complication type="SHORT_TEXT">
         <PartDraw name="pill_active" x="0" y="2" width="64" height="26">
@@ -318,46 +314,6 @@
         <PartText x="71" y="0" width="75" height="30">
           <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="18" color="[CONFIGURATION.themeColor.3]">SET</Font></Text>
         </PartText>
-      </Complication>
-    </ComplicationSlot>
-
-    <!-- Spare slot, also picked on the watch -->
-    <ComplicationSlot slotId="1" name="slot_spare" displayName="@string/slot_spare" x="258" y="369" width="92" height="30" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
-      <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <DefaultProviderPolicy defaultSystemProvider="UNREAD_NOTIFICATION_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
-      <BoundingRoundBox x="0" y="0" width="92" height="30" cornerRadius="13"/>
-      <Complication type="SHORT_TEXT">
-        <PartDraw name="slot_cap" x="0" y="2" width="26" height="26">
-          <RoundRectangle x="0" y="0" width="26" height="26" cornerRadiusX="13" cornerRadiusY="13"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
-          <Rectangle x="13" y="0" width="13" height="26"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
-        </PartDraw>
-        <PartText x="33" y="0" width="59" height="30">
-          <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
-        </PartText>
-      </Complication>
-      <Complication type="RANGED_VALUE">
-        <PartDraw name="slot_cap" x="0" y="2" width="26" height="26">
-          <RoundRectangle x="0" y="0" width="26" height="26" cornerRadiusX="13" cornerRadiusY="13"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
-          <Rectangle x="13" y="0" width="13" height="26"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
-        </PartDraw>
-        <Condition>
-          <Expressions><Expression name="has_text"><![CDATA[[COMPLICATION.TEXT] != null]]></Expression></Expressions>
-          <Compare expression="has_text">
-            <PartText x="33" y="0" width="59" height="30">
-              <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
-            </PartText>
-          </Compare>
-          <Default>
-            <PartText x="33" y="0" width="59" height="30">
-              <Text align="START" ellipsis="TRUE" maxLines="1"><Font family="antonio_bold" size="22" color="[CONFIGURATION.themeColor.3]"><Upper><Template>%s<Parameter expression="round([COMPLICATION.RANGED_VALUE_VALUE])"/></Template></Upper></Font></Text>
-            </PartText>
-          </Default>
-        </Condition>
-      </Complication>
-      <Complication type="EMPTY">
-        <PartDraw name="slot_cap" x="0" y="2" width="84" height="26">
-          <RoundRectangle x="0" y="0" width="84" height="26" cornerRadiusX="13" cornerRadiusY="13"><Fill color="[CONFIGURATION.themeColor.1]"/></RoundRectangle>
-        </PartDraw>
       </Complication>
     </ComplicationSlot>
 

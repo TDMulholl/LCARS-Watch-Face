@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LCARS watch face preview</title>
+<meta name="claude:search" content="Live preview of an LCARS style watch face for a round 450 pixel smartwatch, on a black page. Shows the current time, stardate, date, battery bar, steps and pulse, with controls for colour theme, always-on display, 24-hour time and battery level. Also known as a Star Trek TNG watch face simulator.">
+<style>
+@font-face{font-family:antonio_bold;src:url(data:font/ttf;base64,@@BOLD@@)}
+@font-face{font-family:antonio_regular;src:url(data:font/ttf;base64,@@REG@@)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101014;color:#ffcc99;font-family:antonio_regular,sans-serif;font-size:18px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;padding:32px 16px}
+#case{width:min(450px,calc(100vw - 64px));aspect-ratio:1;border-radius:50%;background:#000;box-shadow:0 0 0 14px #2b2b30,0 0 0 16px #55555c;overflow:hidden;flex:none}
+#case svg{width:100%;height:100%;display:block}
+form{display:grid;gap:14px;width:min(300px,100%)}
+h1{font:400 30px antonio_bold,sans-serif;color:#f90;margin:0}
+label{display:grid;gap:6px}
+select,input[type=range]{width:100%;font:inherit;accent-color:#f90}
+select{background:#000;color:#fc9;border:2px solid #c9c;border-radius:18px;padding:6px 14px}
+.row{display:flex;gap:10px;align-items:center}
+input[type=checkbox]{accent-color:#f90;width:20px;height:20px}
+p{margin:0;color:#a9a4b4;font-size:16px;line-height:1.45}
+</style></head><body>
+<div id="case"></div>
+<form onsubmit="return false"><h1>LCARS watch face</h1>
+<label>Theme<select id="theme"></select></label>
+<label class="row"><input type="checkbox" id="aod"> Always-on display</label>
+<label class="row"><input type="checkbox" id="h24"> 24-hour time</label>
+<label>Battery <input type="range" id="batt" min="0" max="100" value="86"></label>
+<p>This page draws the same XML file that the watch loads. The time is yours; steps, pulse, active time and notifications are sample values.</p>
+</form>
+<script>
+const doc=new DOMParser().parseFromString(atob('@@XML@@').replace(/[\s\S]/g,c=>c),'text/xml');
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),NS='http://www.w3.org/2000/svg';
+const opts=[...doc.querySelectorAll('UserConfigurations ColorOption')];
+const names={tng:'TNG Classic',nemesis:'Nemesis Blue',red_alert:'Red Alert'};
+opts.forEach(o=>$('theme').add(new Option(names[o.id]||o.id,o.id)));
+if(q.get('theme'))$('theme').value=q.get('theme');if(q.has('aod'))$('aod').checked=true;if(q.has('h24'))$('h24').checked=true;if(q.has('batt'))$('batt').value=q.get('batt');
+if(q.has('bare')){document.body.style.cssText='padding:0;display:block;background:#000';document.querySelector('form').style.display='none';$('case').style.cssText='width:450px;box-shadow:none'}
+const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],z=(n,l=2)=>String(n).padStart(l,'0');
+function env(){const d=q.has('t')?new Date(q.get('t')):new Date(),h=d.getHours();return{
+YEAR_S:d.getFullYear()%100,DAY_OF_YEAR:Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),SECONDS_IN_DAY:h*3600+d.getMinutes()*60+d.getSeconds(),
+SECOND:d.getSeconds(),SECOND_Z:z(d.getSeconds()),MINUTE:d.getMinutes(),HOUR_0_23:h,DAY_OF_WEEK_S:D[d.getDay()],DAY_Z:z(d.getDate()),MONTH_S:M[d.getMonth()],AMPM_STATE:h<12?0:1,IS_24_HOUR_MODE:$('h24').checked,
+BATTERY_PERCENT:+$('batt').value,STEP_COUNT:+(q.get('steps')||7412),UNREAD_NOTIFICATION_COUNT:+(q.get('n')||3),HEART_RATE:+(q.get('hr')||68),_h:$('h24').checked?z(h):z(h%12||12),_m:z(d.getMinutes()),_s:z(d.getSeconds())}}
+let E,slot;const round=Math.round,floor=Math.floor;
+function numberFormat(f,v){const[i,dp='']=f.split('.');const s=v.toFixed(dp.length);const[a,b]=s.split('.');return a.padStart(i.replace(/#/g,'').length,'0')+(b?'.'+b:'')}
+function ev(x){return new Function('E','S','round','floor','numberFormat','return ('+x.replace(/\[([\w.]+)\]/g,(m,k)=>k.startsWith('COMPLICATION')?'S':`(k=>{if(!(k in E))throw Error('unknown source '+k);return E[k]})('${k}')`)+')')(E,slot,round,floor,numberFormat)}
+const col=c=>{const m=/^\[CONFIGURATION\.themeColor\.(\d)\]$/.exec(c);if(m)c=opts.find(o=>o.id==$('theme').value).getAttribute('colors').split(' ')[m[1]];if(c.length==9)return{c:'#'+c.slice(3),a:parseInt(c.slice(1,3),16)/255};return{c,a:1}};
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e}
+const kids=(e,n)=>[...e.children].filter(c=>c.tagName==n);
+function props(e){const o={};for(const a of e.attributes)o[a.name]=a.value;kids(e,'Transform').forEach(t=>o[t.getAttribute('target')]=ev(t.getAttribute('value')));if($('aod').checked)kids(e,'Variant').forEach(t=>o[t.getAttribute('target')]=ev(t.getAttribute('value')));return o}
+let ids=0;
+function box(e,p,clip){const o=props(e),g=mk('g',{transform:`translate(${o.x},${o.y})`,opacity:(o.alpha??255)/255},p);if(clip){const c=mk('clipPath',{id:'c'+ ++ids},g);mk('rect',{width:o.width,height:o.height},c);g.setAttribute('clip-path',`url(#c${ids})`)}return[g,o]}
+function str(n){if(n.nodeType==3||n.nodeType==4)return n.data;if(n.tagName=='Upper')return[...n.childNodes].map(str).join('').toUpperCase();if(n.tagName=='Template'){const ps=kids(n,'Parameter').map(x=>ev(x.getAttribute('expression')));return[...n.childNodes].filter(c=>c.nodeType==3).map(c=>c.data).join('').replace(/%%|%s/g,m=>m=='%%'?'%':ps.shift())}return''}
+const over=new Set;
+function put(g,o,f,s,al){const fs=+f.getAttribute('size'),cap=CAP,c=col(f.getAttribute('color')),w=+o.width,x=al=='END'?w:al=='CENTER'?w/2:0;
+const t=mk('text',{x,y:+o.height/2+cap*fs/2,'font-family':f.getAttribute('family'),'font-size':fs,fill:c.c,'text-anchor':al=='END'?'end':al=='CENTER'?'middle':'start','xml:space':'preserve'},g);t.textContent=s;const l=t.getComputedTextLength();if(l>w+.5)over.add(`"${s}" ${l.toFixed(0)}>${w}`)}
+const IMG={bell:'data:image/png;base64,@@BELL@@'},CAP=@@CAP@@;
+function walk(e,p){switch(e.tagName){
+case'Group':{const[g]=box(e,p);[...e.children].forEach(c=>walk(c,g));break}
+case'PartDraw':{const[g]=box(e,p,1);[...e.children].forEach(c=>{if(!/Rectangle$/.test(c.tagName))return;const o=props(c),f=col(kids(c,'Fill')[0].getAttribute('color'));mk('rect',{x:o.x,y:o.y,width:Math.max(0,o.width),height:o.height,rx:Math.min(o.cornerRadiusX||0,o.height/2),fill:f.c,'fill-opacity':f.a},g)});break}
+case'PartText':{const[g,o]=box(e,p,1),t=kids(e,'Text')[0],f=kids(t,'Font')[0];put(g,o,f,[...f.childNodes].map(str).join(''),t.getAttribute('align'));break}
+case'PartImage':{const[g,o]=box(e,p,1);mk('image',{href:IMG[kids(e,'Image')[0].getAttribute('resource')],width:o.width,height:o.height},g);break}
+case'DigitalClock':{const[g]=box(e,p,1);kids(e,'TimeText').forEach(t=>{const[h,o]=box(t,g,1);put(h,o,kids(t,'Font')[0],t.getAttribute('format').replace('hh',E._h).replace('mm',E._m).replace('ss',E._s),t.getAttribute('align'))});break}
+case'Condition':{let hit;const x={};[...kids(e,'Expressions')[0].children].forEach(c=>x[c.getAttribute('name')]=ev(c.textContent));hit=kids(e,'Compare').find(c=>x[c.getAttribute('expression')])||kids(e,'Default')[0];hit&&[...hit.children].forEach(c=>walk(c,p));break}
+case'ComplicationSlot':{const[g]=box(e,p,1);slot=['42'][e.getAttribute('slotId')];const c=kids(e,'Complication').find(c=>c.getAttribute('type')==(q.get('ctype')||'SHORT_TEXT'));[...c.children].forEach(k=>walk(k,g));break}}}
+function render(){E=env();ids=0;const s=mk('svg',{viewBox:'0 0 450 450'});$('case').replaceChildren(s);const c=mk('clipPath',{id:'round'},s);mk('circle',{cx:225,cy:225,r:225},c);const g=mk('g',{'clip-path':'url(#round)'},s);mk('rect',{width:450,height:450},g);[...doc.querySelector('Scene').children].forEach(e=>walk(e,g));document.body.dataset.over=[...over].join(' | ')}
+document.fonts.load('20px antonio_bold').then(()=>document.fonts.load('20px antonio_regular')).then(()=>{render();document.body.dataset.ready=1;if(!q.has('t'))setInterval(render,1000);document.querySelector('form').addEventListener('input',render)});
+</script></body></html>

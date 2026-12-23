@@ -6,4 +6,5 @@ build/
 local.properties
 .idea/
 *.iml
+preview.html
 __pycache__/
